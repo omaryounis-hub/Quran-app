@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>اختبار محرك التلاوة</title>
+</head>
+<body>
+<main>
+  <h1>اختبار محرك التلاوة <small>المرحلة ١</small></h1>
+
+  <section class="card">
+    <div id="status">جارٍ التحضير…</div>
+    <progress id="progress" max="1" value="0"></progress>
+    <button id="retry" hidden>إعادة المحاولة</button>
+  </section>
+
+  <section class="card grid">
+    <label>وضع الجلسة
+      <select id="mode">
+        <option value="memo">حفظ (مقطع محدد)</option>
+        <option value="free">تلاوة حرّة (المحرك يحدد المكان)</option>
+      </select>
+    </label>
+    <label>تأكيد الخطأ
+      <select id="confirm">
+        <option value="delay">بعد ٢٫٥ ثانية</option>
+        <option value="next-word">عند بدء الكلمة التالية</option>
+      </select>
+    </label>
+    <div id="passage" class="row">
+      <label>السورة <input id="surah" type="number" min="1" max="114" value="1" inputmode="numeric" /></label>
+      <label>من آية <input id="from" type="number" min="1" value="1" inputmode="numeric" /></label>
+      <label>إلى آية <input id="to" type="number" min="1" value="7" inputmode="numeric" /></label>
+    </div>
+  </section>
+
+  <section class="card controls">
+    <button id="start" disabled>🎙️ ابدأ الميكروفون</button>
+    <button id="stop" disabled>⏹️ إيقاف</button>
+    <label class="filebtn">⬆️ ملف صوتي
+      <input id="file" type="file" accept="audio/*,.wav,.m4a,.mp3" disabled />
+    </label>
+    <label class="lvl">المستوى <meter id="level" min="-90" max="0" value="-90"></meter></label>
+  </section>
+
+  <section class="card summary">
+    <div>الموقع الحالي: <b id="pos" dir="ltr">—</b></div>
+    <div>كلمات تم تتبعها: <b id="reached">٠</b></div>
+    <div>أخطاء مؤكدة: <b id="errs">٠</b></div>
+  </section>
+
+  <section class="card">
+    <div class="loghead">
+      <b>السجل المباشر</b>
+      <span><button id="copy">نسخ</button> <button id="clear">مسح</button></span>
+    </div>
+    <div id="log" dir="ltr"></div>
+  </section>
+
+  <footer>Recitation checking by Tilawa (tilawa.dev), model licensed CC BY 4.0.</footer>
+</main>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

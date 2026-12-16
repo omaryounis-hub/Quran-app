@@ -1,0 +1,26 @@
+:root{color-scheme:dark;--bg:#0b1020;--card:#151c33;--fg:#e8ecf8;--mut:#8b96b8;--ok:#4ade80;--warn:#facc15;--bad:#f87171;--acc:#60a5fa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{max-width:760px;margin:0 auto;padding:12px}
+h1{font-size:1.25rem;margin:8px 0 12px} h1 small{color:var(--mut);font-weight:400}
+.card{background:var(--card);border-radius:14px;padding:12px;margin-bottom:12px}
+.grid{display:grid;gap:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+label{display:flex;flex-direction:column;gap:4px;color:var(--mut);font-size:.9rem}
+select,input[type=number]{background:#0e1428;color:var(--fg);border:1px solid #2a3558;border-radius:10px;padding:10px;font-size:1rem;min-height:44px}
+input[type=number]{width:90px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,.filebtn{background:var(--acc);color:#04122b;border:0;border-radius:12px;padding:12px 14px;font-size:1rem;font-weight:600;min-height:48px;cursor:pointer;flex-direction:row}
+button:disabled,.filebtn:has(input:disabled){opacity:.4;pointer-events:none}
+#stop{background:var(--bad)} .filebtn input{display:none}
+.lvl{flex-direction:row;align-items:center;gap:8px;margin-inline-start:auto}
+progress{width:100%;margin-top:8px} #status{color:var(--mut)}
+.summary{display:grid;gap:4px}
+.loghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.loghead button{padding:6px 10px;min-height:36px;font-size:.9rem}
+#log{height:46vh;overflow:auto;background:#070b17;border-radius:10px;padding:8px;font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace;unicode-bidi:plaintext}
+.l{white-space:pre-wrap;word-break:break-word;border-bottom:1px solid #0f1730;padding:1px 0}
+.l.sys{color:var(--mut)} .l.pos{color:var(--acc)} .l.warn{color:var(--warn)}
+.l.mistake{color:var(--bad);font-weight:700} .l.ok{color:var(--ok)} .l.err{color:var(--bad)}
+footer{color:var(--mut);font-size:.75rem;text-align:center;padding:8px 0 24px}
